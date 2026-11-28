@@ -1,0 +1,162 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="raspi-system" name="System Architecture">
+    <mxGraphModel dx="3218" dy="1953" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="vpn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;verticalAlign=top;" value="VPN&lt;div&gt;&amp;nbsp;(Tailscale)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="836" width="1270" x="410" y="-6" as="geometry" />
+        </mxCell>
+        <mxCell id="internet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" value="Internet / RSS配信元" vertex="1">
+          <mxGeometry height="60" width="180" x="210" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="remote" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="赤外線リモコン" vertex="1">
+          <mxGeometry height="60" width="150" y="414" as="geometry" />
+        </mxCell>
+        <mxCell id="ir" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="赤外線受信モジュール" vertex="1">
+          <mxGeometry height="60" width="180" x="220" y="414" as="geometry" />
+        </mxCell>
+        <mxCell id="pi" parent="1" style="swimlane;html=1;rounded=1;startSize=30;horizontal=1;fontStyle=1;swimlaneFillColor=light-dark(#FFFFFF,#1A1A1A);" value="Raspberry Pi 5" vertex="1">
+          <mxGeometry height="720" width="910" x="480" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="main" parent="pi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" value="main.py main()&lt;br&gt;&lt;div&gt;(メイン制御 / 定期実行 / IRイベント処理)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="400" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="rss" parent="pi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="RSS取得処理&lt;div&gt;(feedparser / requests)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="180" x="260" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="display" parent="pi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="LED Matrix表示処理&lt;div&gt;(PIL / RGBMatrix)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="180" x="260" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="bookmark" parent="pi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="記事保存&amp;nbsp;" vertex="1">
+          <mxGeometry height="70" width="180" x="260" y="449" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="pi" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="SQLite3&lt;div&gt;bookmark.sqlite3&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="570" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="flask" parent="pi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div&gt;server.py&lt;/div&gt;FlaskServer管理 /&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;HTML生成 / 既読チェック&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="520" y="609" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="pi" source="main" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPosition=right;verticalLabelPosition=bottom;align=center;verticalAlign=top;textShadow=1;fontFamily=Helvetica;fontSize=11;fontColor=default;fontStyle=0;labelBackgroundColor=default;spacing=0;spacingBottom=0;" target="bookmark" value="">
+          <mxGeometry relative="1" x="-0.0001" as="geometry">
+            <mxPoint x="95" y="210" as="sourcePoint" />
+            <mxPoint x="205" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-15" connectable="0" parent="e6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontStyle=0;" value="保存指示" vertex="1">
+          <mxGeometry relative="1" x="0.6818" y="-1" as="geometry">
+            <mxPoint x="7" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-1" edge="1" parent="pi" source="main" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="rss" value="">
+          <mxGeometry relative="1" x="-0.0001" as="geometry">
+            <mxPoint x="130" y="160" as="sourcePoint" />
+            <mxPoint x="250" y="455" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-11" connectable="0" parent="OWoQHh2qh6hE84alqIs6-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="RSS取得実行" vertex="1">
+          <mxGeometry relative="1" x="0.2893" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-3" edge="1" parent="pi" source="main" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="display" value="">
+          <mxGeometry relative="1" x="-0.0001" as="geometry">
+            <mxPoint x="200" y="190" as="sourcePoint" />
+            <mxPoint x="320" y="265" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-13" connectable="0" parent="OWoQHh2qh6hE84alqIs6-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="表示更新" vertex="1">
+          <mxGeometry relative="1" x="0.6907" y="2" as="geometry">
+            <mxPoint x="-23" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-4" parent="pi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="ir_receiver.py&lt;div&gt;IR信号受信 / キュー追加&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="180" x="260" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-6" edge="1" parent="pi" source="main" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelPosition=right;verticalLabelPosition=bottom;align=center;verticalAlign=top;textShadow=1;fontFamily=Helvetica;fontSize=11;fontColor=default;fontStyle=0;labelBackgroundColor=default;spacing=0;spacingBottom=0;" target="OWoQHh2qh6hE84alqIs6-4" value="">
+          <mxGeometry relative="1" x="0.4333" as="geometry">
+            <mxPoint x="240" y="390" as="sourcePoint" />
+            <mxPoint x="360" y="754" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-14" connectable="0" parent="OWoQHh2qh6hE84alqIs6-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontStyle=0;" value="IR受信指示 / キュー確認" vertex="1">
+          <mxGeometry relative="1" x="0.6204" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="pi" source="flask" style="endArrow=block;html=1;rounded=0;" target="db" value="SELECT/UPDATE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="609" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="pi" source="bookmark" style="endArrow=block;html=1;rounded=0;" target="db" value="INSERT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="483.70967741935465" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="matrix" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="LED Matrix Display&lt;div&gt;(HUB75)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="140" x="1800" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div&gt;PC / スマートフォン&lt;/div&gt;&lt;div&gt;Webブラウザ&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="140" x="1510" y="664" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="remote" style="endArrow=block;html=1;rounded=0;" target="ir" value="IR信号">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="ir" style="endArrow=block;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=-0.017;entryY=0.671;entryDx=0;entryDy=0;entryPerimeter=0;" target="OWoQHh2qh6hE84alqIs6-4" value="GPIO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="internet" style="endArrow=block;html=1;rounded=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="rss" value="RSS / HTTP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="display" style="endArrow=block;html=1;rounded=0;" target="matrix" value="GPIO / HUB75">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="flask" style="endArrow=classic;html=1;rounded=0;startArrow=classicThin;startFill=1;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="client" value="HTTP(Request/Response)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-10" edge="1" parent="1" source="OWoQHh2qh6hE84alqIs6-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="OWoQHh2qh6hE84alqIs6-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-16" connectable="0" parent="OWoQHh2qh6hE84alqIs6-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Wifi" vertex="1">
+          <mxGeometry relative="1" x="0.14" y="-4" as="geometry">
+            <mxPoint x="-7" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;div&gt;音声アシスタント&lt;/div&gt;（Alexa Echo Dots）" vertex="1">
+          <mxGeometry height="60" width="150" x="-250" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;div&gt;スマートリモコン&lt;/div&gt;(TP Link TAPO)" vertex="1">
+          <mxGeometry height="60" width="150" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-9" edge="1" parent="1" source="OWoQHh2qh6hE84alqIs6-8" style="endArrow=block;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="ir" value="IR信号">
+          <mxGeometry relative="1" x="-0.661" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="190" y="490" as="sourcePoint" />
+            <mxPoint x="260" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;div&gt;スマートフォン&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="150" x="-250" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-18" edge="1" parent="1" source="OWoQHh2qh6hE84alqIs6-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="OWoQHh2qh6hE84alqIs6-8" value="">
+          <mxGeometry relative="1" x="0.4444" as="geometry">
+            <Array as="points">
+              <mxPoint x="-80" y="630" />
+              <mxPoint x="-80" y="550" />
+            </Array>
+            <mxPoint x="-20" y="629.5" as="sourcePoint" />
+            <mxPoint x="80" y="629.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OWoQHh2qh6hE84alqIs6-19" connectable="0" parent="OWoQHh2qh6hE84alqIs6-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Wifi" vertex="1">
+          <mxGeometry relative="1" x="0.5222" y="-4" as="geometry">
+            <mxPoint x="-7" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
